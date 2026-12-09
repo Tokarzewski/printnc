@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            BOM
+            skrypty
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install openpyxl
+      # Rebuild the files generated from BOM.xlsx and fail if they differ from the committed ones.
+      - name: BOM/generated is up to date with BOM.xlsx
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python skrypty/enrich_bom.py
+          python skrypty/sekcje_montazowe.py
+          # Staging normalises the CRLF the csv module writes (text=auto), so only content counts.
+          git add -A BOM/generated
+          git diff --cached --stat --exit-code
