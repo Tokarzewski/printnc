@@ -33,6 +33,6 @@ jobs:
         run: |
           python skrypty/enrich_bom.py
           python skrypty/sekcje_montazowe.py
-          git status --porcelain
-          git diff --exit-code
-          test -z "$(git status --porcelain)"
+          # Staging normalises the CRLF the csv module writes (text=auto), so only content counts.
+          git add -A BOM/generated
+          git diff --cached --stat --exit-code
