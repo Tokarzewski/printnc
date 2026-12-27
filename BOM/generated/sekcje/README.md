@@ -36,6 +36,14 @@ na sekcje: [`../04_sekcje_montazowe.md`](../04_sekcje_montazowe.md).
 
 ---
 
-_Uwaga: to wyizolowane widoki sekcji (do instrukcji składania i zakupów). Pełny
-„rozłożony plakat" z częściami rozsuniętymi obok siebie wymaga ręcznego rozłożenia
-w CAD — te rendery są gotową bazą per-sekcja._
+## Rozłożony model 3D (knolling)
+![Rozłożony model](10_Model_rozlozony.png)
+
+Wszystkie części rozłożone na ziemi i pogrupowane wg sekcji (śruby razem, stal razem,
+hardware razem, części drukowane razem itd.) — styl „knolling / plakat na ścianę".
+
+**Edytowalny model 3D:** [`../../../FUSION360/PrintNC_V4_Sekcje_Rozlozone.f3d`](../../../FUSION360/PrintNC_V4_Sekcje_Rozlozone.f3d)
+(otwórz w Fusion, by dopracować rozstaw/orientację). Wygenerowany skryptem przez Fusion MCP:
+każda bryła upuszczona na Z=0 i poukładana w siatkę w obrębie swojej grupy.
+
+_Powyższe wyizolowane widoki sekcji to dodatkowo baza do instrukcji składania per-sekcja._
